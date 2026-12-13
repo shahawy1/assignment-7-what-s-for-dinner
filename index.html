@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+
+    <link rel="icon" href="images\favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-logo">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <h2 class="brand-title">What's For Dinner</h2>
+            <p class="brand-subtitle">Your daily meal inspiration</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <i class="fa-solid fa-bookmark" title="Saved Recipes"></i>
+          <i class="fa-solid fa-clock-rotate-left" title="Recent"></i>
+          <i class="fa-solid fa-gear" title="Settings"></i>
+          <img src="images\avatar-1.jpg" alt="Profile" class="avatar" />
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="recipe-card">
+        <div class="recipe-image">
+          <img id="recipeImage" src="images/lasagna.jpg" alt="Recipe photo" />
+
+          <div class="rating-badge">
+            <i class="fa-solid fa-star"></i>
+            <span class="rating-value" id="recipeRating">4.9</span>
+            <span class="rating-reviews" id="recipeReviews">(478 reviews)</span>
+          </div>
+
+          <div class="stats-card">
+            <div class="stat">
+              <i class="fa-solid fa-clock stat-clock"></i>
+              <span class="stat-label">Prep Time</span>
+              <span class="stat-value" id="recipePrep">30 min</span>
+            </div>
+            <div class="stat">
+              <i class="fa-solid fa-fire-burner stat-fire"></i>
+              <span class="stat-label">Cook Time</span>
+              <span class="stat-value" id="recipeCook">90 min</span>
+            </div>
+            <div class="stat">
+              <i class="fa-solid fa-users stat-users"></i>
+              <span class="stat-label">Servings</span>
+              <span class="stat-value" id="recipeServings">4 people</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="recipe-details custom-scroll">
+          <div class="details-inner">
+            <div class="tags">
+              <span class="tag tag-level" id="recipeLevel">Intermediate</span>
+              <span class="tag tag-cuisine" id="recipeCuisine">Italian</span>
+            </div>
+
+            <div class="title-row">
+              <h1 class="recipe-title" id="recipeTitle">Lasagna Bolognese</h1>
+              <div class="title-buttons">
+                <button class="icon-btn" type="button" title="Save">
+                  <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <button class="icon-btn" type="button" title="Share">
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+              </div>
+            </div>
+            <p class="recipe-description" id="recipeDescription">
+              Layered Italian pasta with rich meat sauce and béchamel
+            </p>
+
+            <div class="time-alert d-none" id="timeAlert">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <div>
+                <p class="time-alert-title">Extended Preparation Time</p>
+                <p class="time-alert-text">
+                  This recipe requires more than 45 minutes to prepare. Plan
+                  accordingly!
+                </p>
+              </div>
+            </div>
+
+            <div class="tabs-wrap">
+              <div class="nav recipe-tabs" role="tablist">
+                <button
+                  class="nav-link active"
+                  id="ingredients-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#ingredients-pane"
+                  type="button"
+                  role="tab"
+                >
+                  <i class="fa-solid fa-list-check"></i> Ingredients
+                </button>
+                <button
+                  class="nav-link"
+                  id="instructions-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#instructions-pane"
+                  type="button"
+                  role="tab"
+                >
+                  <i class="fa-solid fa-book-open"></i> Instructions
+                </button>
+                <button
+                  class="nav-link"
+                  id="nutrition-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nutrition-pane"
+                  type="button"
+                  role="tab"
+                >
+                  <i class="fa-solid fa-chart-pie"></i> Nutrition
+                </button>
+                <button
+                  class="nav-link"
+                  id="tips-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tips-pane"
+                  type="button"
+                  role="tab"
+                >
+                  <i class="fa-solid fa-lightbulb"></i> Chef's Tips
+                </button>
+              </div>
+            </div>
+
+            <div class="tab-content recipe-tab-content">
+              <div
+                class="tab-pane fade show active"
+                id="ingredients-pane"
+                role="tabpanel"
+              >
+                <ul
+                  class="ingredients-list custom-scroll"
+                  id="ingredientsList"
+                ></ul>
+              </div>
+
+              <div class="tab-pane fade" id="instructions-pane" role="tabpanel">
+                <ol
+                  class="instructions-list custom-scroll"
+                  id="instructionsList"
+                ></ol>
+              </div>
+
+              <div class="tab-pane fade" id="nutrition-pane" role="tabpanel">
+                <div class="nutrition-grid" id="nutritionGrid"></div>
+              </div>
+
+              <div class="tab-pane fade" id="tips-pane" role="tabpanel">
+                <div class="tips-list" id="tipsList"></div>
+              </div>
+            </div>
+
+            <div class="try-wrap">
+              <button class="try-btn" id="tryBtn" type="button">
+                <i class="fa-solid fa-arrows-rotate"></i> Try Another Recipe
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
